@@ -202,13 +202,19 @@ body.theme-dark .cm-s-obsidian .cm-focused .cm-selectionBackground {
     background: var(--void-selection);
 }
 
-.markdown-preview-view blockquote {
-    background: var(--void-bg-0);
-    border-radius: 0 var(--void-radius-lg) var(--void-radius-lg) 0;
-    padding: 0.8em 1.2em;
+body.theme-dark .markdown-preview-view blockquote {
+    background: transparent;
     color: var(--void-text-1);
-    font-style: italic;
     margin: 1.5em 0;
+}
+
+body.theme-dark .markdown-source-view.mod-cm6 .HyperMD-quote {
+    background: transparent;
+}
+
+body.theme-dark .markdown-source-view.mod-cm6 .HyperMD-quote .cm-quote,
+body.theme-dark .markdown-source-view.mod-cm6 span.cm-quote {
+    color: var(--void-text-1);
 }
 
 .markdown-preview-view ol>li::marker {
