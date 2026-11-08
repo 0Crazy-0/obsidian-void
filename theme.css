@@ -85,6 +85,28 @@
     --hr-color: var(--void-text-3);
 }
 
+/* Links: colors are driven by Obsidian's built-in link variables, so
+   the color stays identical in reading, source and live-preview, even
+   while the cursor is inside the link. Hard-coding `color` on
+   element selectors fails in the editing state because Obsidian
+   re-renders the link text with different spans while it is active. */
+body.theme-dark {
+    /* Resolved links */
+    --link-color: var(--void-accent);
+    --link-color-hover: var(--void-accent-glow);
+    --link-decoration: none;
+    --link-decoration-hover: none;
+    /* External links */
+    --link-external-color: var(--void-accent);
+    --link-external-color-hover: var(--void-accent-glow);
+    --link-external-decoration: none;
+    --link-external-decoration-hover: none;
+    /* Unresolved links: dimmer in every mode */
+    --link-unresolved-color: var(--void-accent);
+    --link-unresolved-opacity: 0.7;
+    --link-unresolved-filter: none;
+}
+
 body {
     /* Accent default */
     --accent-h: 0;
@@ -141,10 +163,13 @@ body {
     letter-spacing: 0.08em;
 }
 
+
+
+/* Border underline only; link colors come from the --link-* variables above */
 body.theme-dark a,
-body.theme-dark .cm-s-obsidian .cm-hmd-internal-link,
-body.theme-dark .internal-link {
-    color: var(--void-accent);
+body.theme-dark .markdown-rendered .internal-link,
+body.theme-dark .markdown-source-view .cm-hmd-internal-link,
+body.theme-dark .markdown-source-view .cm-hmd-internal-link .cm-underline {
     text-decoration: none;
     border-bottom: 1px solid var(--void-link-border);
     transition:
@@ -153,9 +178,28 @@ body.theme-dark .internal-link {
 }
 
 body.theme-dark a:hover,
-body.theme-dark .internal-link:hover {
-    color: var(--void-accent-glow);
+body.theme-dark .markdown-rendered .internal-link:hover,
+body.theme-dark .markdown-source-view .cm-hmd-internal-link:hover,
+body.theme-dark .markdown-source-view .cm-hmd-internal-link .cm-underline:hover {
     border-bottom-color: var(--void-link-border-hover);
+}
+
+.markdown-source-view.mod-cm6 .cm-hmd-internal-link:hover .cm-underline,
+.markdown-source-view.mod-cm6 .cm-link-alias:hover {
+    color: var(--void-accent-glow);
+}
+
+/* The wikilink color is pinned to the accent only for the two editor cases
+   the --link-* variables can't reach: inside a blockquote the outer span
+   carries .cm-quote (painted --void-text-1), and while the line is active
+   Obsidian renders the [[ ]] as separate .cm-formatting-link spans. One
+   constant rule (cursor on the line or not) keeps read, write and editing
+   identical and removes the unfocus flicker. Unresolved links stay excluded so
+   they remain dimmed. The .cm-content and .cm-line hops also beat this
+   theme's own cm-quote rules. */
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content .cm-line .cm-hmd-internal-link:not(.is-unresolved),
+body.theme-dark .markdown-source-view.mod-cm6 .cm-content .cm-line .cm-formatting-link {
+    color: var(--void-accent);
 }
 
 body.theme-dark .nav-file-title.is-active,
